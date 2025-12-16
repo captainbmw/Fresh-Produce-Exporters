@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mk Global Farms | Create Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fcf5;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)),
+                            url('https://images.unsplash.com/photo-1505253668822-42074d58a7c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .header {
+            background-color: #2d5016;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            color: #8bc34a;
+        }
+
+        .company-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 30px 20px;
+        }
+
+        .register-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .register-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .register-header {
+            background: linear-gradient(to right, #4a7c2a, #3a641a);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .register-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .register-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .register-form {
+            padding: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .section-title {
+            color: #2d5016;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: #4a7c2a;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+
+        .form-group {
+            flex: 1 0 300px;
+            margin: 0 10px 25px;
+            position: relative;
+            min-width: 250px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d5016;
+        }
+
+        .form-group label.required::after {
+            content: " *";
+            color: #e53935;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4a7c2a;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #4a7c2a;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 124, 42, 0.2);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            pointer-events: none;
+        }
+
+        select.form-control {
+            appearance: none;
+            padding-right: 45px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input {
+            margin-top: 5px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+        .terms-link {
+            color: #4a7c2a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+
+        .form-note {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .strength-meter {
+            height: 5px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0;
+            border-radius: 3px;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .strength-text {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            color: #666;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .register-btn {
+            background-color: #4a7c2a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 200px;
+        }
+
+        .register-btn:hover {
+            background-color: #3a641a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+
+        .cancel-btn {
+            background-color: #f5f5f5;
+            color: #555;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 150px;
+        }
+
+        .cancel-btn:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .login-link a {
+            color: #4a7c2a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background-color: #2d5016;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-top: 10px;
+        }
+
+        .footer-links a {
+            color: #8bc34a;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e53935;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #4a7c2a;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: #2d5016;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .terms-content {
+            line-height: 1.6;
+            max-height: 50vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .terms-content h3 {
+            color: #2d5016;
+            margin: 20px 0 10px;
+        }
+
+        .terms-content p {
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .form-group {
+                flex: 1 0 100%;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .register-btn, .cancel-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .company-name {
+                font-size: 1.8rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .register-form {
+                padding: 25px 20px;
+            }
+
+            .register-header {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <i class="fas fa-leaf logo"></i>
+            <h1 class="company-name">MK GLOBAL FARMS</h1>
+        </div>
+        <p class="tagline">Sustainable Farming for a Better Tomorrow</p>
+    </header>
+
+    <main class="main-container">
+        <div class="register-container">
+            <div class="register-header">
+                <h2>Create Your Account</h2>
+                <p>Join the Mk Global Farms community to access premium farming resources</p>
+            </div>
+
+            <form class="register-form" id="registerForm">
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-user"></i> Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="required">First Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user-circle"></i>
+                                <input type="text" id="firstName" class="form-control" placeholder="Enter your first name" required>
+                            </div>
+                            <div class="error-message" id="firstName-error">First name is required</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName" class="required">Last Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user-circle"></i>
+                                <input type="text" id="lastName" class="form-control" placeholder="Enter your last name" required>
+                            </div>
+                            <div class="error-message" id="lastName-error">Last name is required</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+                            </div>
+                            <div class="error-message" id="email-error">Please enter a valid email address</div>
+                            <div class="success-message" id="email-valid">Email address is valid</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+                            <div class="error-message" id="phone-error">Please enter a valid phone number</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <div class="select-wrapper">
+                                <div class="input-with-icon">
+                                    <i class="fas fa-globe"></i>
+                                    <select id="country" class="form-control">
+                                        <option value="">Select Country</option>
+                                        <option value="US">United States</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="IN">India</option>
+                                        <option value="NG">Nigeria</option>
+                                        <option value="ZA">South Africa</option>
+                                        <option value="KE">Kenya</option>
+                                        <option value="GH">Ghana</option>
+                                    </select>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State/Province</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" id="state" class="form-control" placeholder="Enter your state/province">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-key"></i> Account Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username" class="required">Username</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="username" class="form-control" placeholder="Choose a username" required>
+                            </div>
+                            <div class="error-message" id="username-error">Username must be at least 4 characters</div>
+                            <div class="success-message" id="username-valid">Username is available</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userType">Account Type</label>
+                            <div class="select-wrapper">
+                                <div class="input-with-icon">
+                                    <i class="fas fa-users"></i>
+                                    <select id="userType" class="form-control">
+                                        <option value="farmer">Farmer/Grower</option>
+                                        <option value="distributor">Distributor</option>
+                                        <option value="buyer">Buyer</option>
+                                        <option value="researcher">Researcher</option>
+                                        <option value="student">Agriculture Student</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password" class="required">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" class="form-control" placeholder="Create a password" required>
+                                <button type="button" class="password-toggle" id="passwordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="strength-meter">
+                                <div class="strength-bar" id="passwordStrength"></div>
+                            </div>
+                            <div class="strength-text" id="passwordStrengthText">Password strength: None</div>
+                            <div class="error-message" id="password-error">Password must be at least 8 characters with uppercase, lowercase, number and special character</div>
+                            <div class="form-note">Password must be at least 8 characters with uppercase, lowercase, number and special character</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword" class="required">Confirm Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                                <button type="button" class="password-toggle" id="confirmPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="confirmPassword-error">Passwords do not match</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Farm Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-tractor"></i> Farm Information (Optional)</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="farmName">Farm Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-home"></i>
+                                <input type="text" id="farmName" class="form-control" placeholder="Enter your farm name">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="farmSize">Farm Size (Acres)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-ruler-combined"></i>
+                                <input type="number" id="farmSize" class="form-control" placeholder="Enter farm size in acres" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="crops">Primary Crops/Livestock</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-seedling"></i>
+                                <input type="text" id="crops" class="form-control" placeholder="e.g., Corn, Wheat, Cattle">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Farming Experience (Years)</label>
+                            <div class="select-wrapper">
+                                <div class="input-with-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                    <select id="experience" class="form-control">
+                                        <option value="">Select Experience</option>
+                                        <option value="0-2">0-2 years</option>
+                                        <option value="3-5">3-5 years</option>
+                                        <option value="6-10">6-10 years</option>
+                                        <option value="10+">10+ years</option>
+                                    </select>
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-file-contract"></i> Terms & Conditions</h3>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#" class="terms-link" id="termsLink">Terms and Conditions</a> and <a href="#" class="terms-link" id="privacyLink">Privacy Policy</a> of Mk Global Farms <span class="required">*</span></label>
+                    </div>
+                    <div class="error-message" id="terms-error">You must accept the terms and conditions</div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">I would like to receive newsletters, farming tips, and updates from Mk Global Farms</label>
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="btn-group">
+                    <button type="submit" class="register-btn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    <a href="index.html" class="cancel-btn">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+
+                <div class="login-link">
+                    <p>Already have an account? <a href="login.html">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Terms and Conditions Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Mk Global Farms - Terms and Conditions</h3>
+                <button class="close-modal" id="closeTermsModal">&times;</button>
+            </div>
+            <div class="terms-content">
+                <h3>1. Acceptance of Terms</h3>
+                <p>By accessing and using the Mk Global Farms platform, you accept and agree to be bound by the terms and provision of this agreement.</p>
+
+                <h3>2. User Account Responsibilities</h3>
+                <p>You are responsible for maintaining the confidentiality of your account and password and for restricting access to your computer. You agree to accept responsibility for all activities that occur under your account.</p>
+
+                <h3>3. Farming Community Guidelines</h3>
+                <p>As a member of the Mk Global Farms community, you agree to share accurate information about farming practices, respect other members' privacy, and contribute positively to the agricultural knowledge base.</p>
+
+                <h3>4. Data Privacy</h3>
+                <p>We collect and use personal information to provide and improve our services. We do not share your personal data with third parties without your consent, except as required by law.</p>
+
+                <h3>5. Content Ownership</h3>
+                <p>You retain ownership of any content you submit to the platform, but grant Mk Global Farms a license to use, display, and distribute such content for the purpose of providing and promoting our services.</p>
+
+                <h3>6. Limitation of Liability</h3>
+                <p>Mk Global Farms shall not be liable for any indirect, incidental, special, consequential or punitive damages resulting from your use of or inability to use the service.</p>
+
+                <h3>7. Governing Law</h3>
+                <p>These terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Mk Global Farms is registered.</p>
+
+                <h3>8. Changes to Terms</h3>
+                <p>We reserve the right to modify these terms at any time. We will notify users of any changes by posting the new terms on this page.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal" id="privacyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Mk Global Farms - Privacy Policy</h3>
+                <button class="close-modal" id="closePrivacyModal">&times;</button>
+            </div>
+            <div class="terms-content">
+                <h3>1. Information We Collect</h3>
+                <p>We collect personal information you provide when registering, such as name, email, phone number, and farm details. We also collect usage data and cookies to improve our services.</p>
+
+                <h3>2. How We Use Your Information</h3>
+                <p>Your information is used to provide and personalize our services, communicate with you about farming resources, improve our platform, and comply with legal obligations.</p>
+
+                <h3>3. Data Security</h3>
+                <p>We implement appropriate security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction.</p>
+
+                <h3>4. Sharing of Information</h3>
+                <p>We do not sell your personal information. We may share data with trusted partners who assist in operating our website and services, subject to confidentiality agreements.</p>
+
+                <h3>5. Your Rights</h3>
+                <p>You have the right to access, correct, or delete your personal information. You may also opt-out of marketing communications at any time.</p>
+
+                <h3>6. Data Retention</h3>
+                <p>We retain your personal information for as long as your account is active or as needed to provide services. We may retain data longer if required by law.</p>
+
+                <h3>7. Children's Privacy</h3>
+                <p>Our services are not directed to individuals under 18. We do not knowingly collect personal information from children under 18.</p>
+
+                <h3>8. Contact Us</h3>
+                <p>If you have questions about this privacy policy, please contact us at privacy@mkglobalfarms.com.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Registration Successful!</h3>
+                <button class="close-modal" id="closeSuccessModal">&times;</button>
+            </div>
+            <div style="text-align: center; padding: 30px 20px;">
+                <i class="fas fa-check-circle" style="font-size: 4rem; color: #4a7c2a; margin-bottom: 20px;"></i>
+                <h3 style="color: #2d5016; margin-bottom: 15px;">Welcome to Mk Global Farms!</h3>
+                <p style="line-height: 1.6; margin-bottom: 25px;">Your account has been successfully created. A verification email has been sent to <span id="registeredEmail" style="font-weight: 600;"></span>. Please check your inbox and follow the instructions to verify your account.</p>
+                <p style="line-height: 1.6; margin-bottom: 30px;">Once verified, you'll have access to our farming resources, market insights, and community forums.</p>
+                <div style="display: flex; justify-content: center; gap: 15px;">
+                    <a href="loginpage.html" class="register-btn" style="min-width: 180px;">
+                        <i class="fas fa-sign-in-alt"></i> Login Now
+                    </a>
+                    <button class="cancel-btn" id="closeSuccessModalBtn" onclick="window.location.href='index.html'"  style="min-width: 180px;">
+                        <i class="fas fa-home"></i> Return Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Mk Global Farms. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="index.html" id="footerTermsLink">Home</a>
+            <a href="about.html" id="footerPrivacyLink">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="products.html">Exports</a>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const registerForm = document.getElementById('registerForm');
+        const passwordToggle = document.getElementById('passwordToggle');
+        const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
+        const termsModal = document.getElementById('termsModal');
+        const privacyModal = document.getElementById('privacyModal');
+        const successModal = document.getElementById('successModal');
+        const termsLink = document.getElementById('termsLink');
+        const privacyLink = document.getElementById('privacyLink');
+        const footerTermsLink = document.getElementById('footerTermsLink');
+        const footerPrivacyLink = document.getElementById('footerPrivacyLink');
+        const closeTermsModal = document.getElementById('closeTermsModal');
+        const closePrivacyModal = document.getElementById('closePrivacyModal');
+        const closeSuccessModal = document.getElementById('closeSuccessModal');
+        const closeSuccessModalBtn = document.getElementById('closeSuccessModalBtn');
+        const passwordStrengthBar = document.getElementById('passwordStrength');
+        const passwordStrengthText = document.getElementById('passwordStrengthText');
+        const registeredEmail = document.getElementById('registeredEmail');
+
+        // Toggle password visibility
+        passwordToggle.addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Toggle eye icon
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        });
+
+        // Toggle confirm password visibility
+        confirmPasswordToggle.addEventListener('click', function() {
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+
+            // Toggle eye icon
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        });
+
+        // Check password strength
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            let strengthText = 'None';
+            let color = '#e53935';
+
+            // Length check
+            if (password.length >= 8) strength += 25;
+
+            // Lowercase check
+            if (/[a-z]/.test(password)) strength += 25;
+
+            // Uppercase check
+            if (/[A-Z]/.test(password)) strength += 25;
+
+            // Number/Special character check
+            if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) strength += 25;
+
+            // Set strength text and color
+            if (strength === 0) {
+                strengthText = 'None';
+                color = '#e53935';
+            } else if (strength <= 25) {
+                strengthText = 'Weak';
+                color = '#e53935';
+            } else if (strength <= 50) {
+                strengthText = 'Fair';
+                color = '#ff9800';
+            } else if (strength <= 75) {
+                strengthText = 'Good';
+                color = '#4caf50';
+            } else {
+                strengthText = 'Strong';
+                color = '#2d5016';
+            }
+
+            // Update UI
+            passwordStrengthBar.style.width = strength + '%';
+            passwordStrengthBar.style.backgroundColor = color;
+            passwordStrengthText.textContent = `Password strength: ${strengthText}`;
+            passwordStrengthText.style.color = color;
+        });
+
+        // Form validation functions
+        function validateForm() {
+            let isValid = true;
+
+            // Validate first name
+            const firstName = document.getElementById('firstName');
+            const firstNameError = document.getElementById('firstName-error');
+            if (firstName.value.trim() === '') {
+                showError(firstName, firstNameError, 'First name is required');
+                isValid = false;
+            } else {
+                clearError(firstName, firstNameError);
+            }
+
+            // Validate last name
+            const lastName = document.getElementById('lastName');
+            const lastNameError = document.getElementById('lastName-error');
+            if (lastName.value.trim() === '') {
+                showError(lastName, lastNameError, 'Last name is required');
+                isValid = false;
+            } else {
+                clearError(lastName, lastNameError);
+            }
+
+            // Validate email
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('email-error');
+            const emailValid = document.getElementById('email-valid');
+            if (email.value.trim() === '') {
+                showError(email, emailError, 'Email address is required');
+                emailValid.style.display = 'none';
+                isValid = false;
+            } else if (!isValidEmail(email.value)) {
+                showError(email, emailError, 'Please enter a valid email address');
+                emailValid.style.display = 'none';
+                isValid = false;
+            } else {
+                clearError(email, emailError);
+                emailValid.style.display = 'block';
+            }
+
+            // Validate phone
+            const phone = document.getElementById('phone');
+            const phoneError = document.getElementById('phone-error');
+            if (phone.value.trim() === '') {
+                showError(phone, phoneError, 'Phone number is required');
+                isValid = false;
+            } else if (!isValidPhone(phone.value)) {
+                showError(phone, phoneError, 'Please enter a valid phone number');
+                isValid = false;
+            } else {
+                clearError(phone, phoneError);
+            }
+
+            // Validate username
+            const username = document.getElementById('username');
+            const usernameError = document.getElementById('username-error');
+            const usernameValid = document.getElementById('username-valid');
+            if (username.value.trim() === '') {
+                showError(username, usernameError, 'Username is required');
+                usernameValid.style.display = 'none';
+                isValid = false;
+            } else if (username.value.length < 4) {
+                showError(username, usernameError, 'Username must be at least 4 characters');
+                usernameValid.style.display = 'none';
+                isValid = false;
+            } else {
+                clearError(username, usernameError);
+                usernameValid.style.display = 'block';
+            }
+
+            // Validate password
+            const password = document.getElementById('password');
+            const passwordError = document.getElementById('password-error');
+            if (password.value === '') {
+                showError(password, passwordError, 'Password is required');
+                isValid = false;
+            } else if (!isStrongPassword(password.value)) {
+                showError(password, passwordError, 'Password must be at least 8 characters with uppercase, lowercase, number and special character');
+                isValid = false;
+            } else {
+                clearError(password, passwordError);
+            }
+
+            // Validate confirm password
+            const confirmPassword = document.getElementById('confirmPassword');
+            const confirmPasswordError = document.getElementById('confirmPassword-error');
+            if (confirmPassword.value === '') {
+                showError(confirmPassword, confirmPasswordError, 'Please confirm your password');
+                isValid = false;
+            } else if (password.value !== confirmPassword.value) {
+                showError(confirmPassword, confirmPasswordError, 'Passwords do not match');
+                isValid = false;
+            } else {
+                clearError(confirmPassword, confirmPasswordError);
+            }
+
+            // Validate terms
+            const terms = document.getElementById('terms');
+            const termsError = document.getElementById('terms-error');
+            if (!terms.checked) {
+                termsError.style.display = 'block';
+                isValid = false;
+            } else {
+                termsError.style.display = 'none';
+            }
+
+            return isValid;
+        }
+
+        // Helper functions
+        function showError(inputElement, errorElement, message) {
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            inputElement.style.borderColor = '#e53935';
+        }
+
+        function clearError(inputElement, errorElement) {
+            errorElement.style.display = 'none';
+            inputElement.style.borderColor = '#e0e0e0';
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function isValidPhone(phone) {
+            // Simple phone validation - can be enhanced based on country
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
+        }
+
+        function isStrongPassword(password) {
+            const hasLowercase = /[a-z]/.test(password);
+            const hasUppercase = /[A-Z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSpecialChar = /[^A-Za-z0-9]/.test(password);
+            const isLongEnough = password.length >= 8;
+
+            return isLongEnough && hasLowercase && hasUppercase && (hasNumber || hasSpecialChar);
+        }
+
+        // Form submission
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (validateForm()) {
+                // Show loading state
+                const registerBtn = this.querySelector('.register-btn');
+                const originalText = registerBtn.innerHTML;
+                registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+                registerBtn.disabled = true;
+
+                // Simulate API call
+                setTimeout(() => {
+                    // Get form data
+                    const email = document.getElementById('email').value;
+
+                    // Store registered email in success modal
+                    registeredEmail.textContent = email;
+
+                    // Show success modal
+                    successModal.style.display = 'flex';
+
+                    // Reset button
+                    registerBtn.innerHTML = originalText;
+                    registerBtn.disabled = false;
+
+                    // Reset form (optional - usually you wouldn't reset on success)
+                    // registerForm.reset();
+                }, 2000);
+            }
+        });
+
+        // Modal functions
+        termsLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            termsModal.style.display = 'flex';
+        });
+
+        privacyLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            privacyModal.style.display = 'flex';
+        });
+
+        footerTermsLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            termsModal.style.display = 'flex';
+        });
+
+        footerPrivacyLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            privacyModal.style.display = 'flex';
+        });
+
+        closeTermsModal.addEventListener('click', function() {
+            termsModal.style.display = 'none';
+        });
+
+        closePrivacyModal.addEventListener('click', function() {
+            privacyModal.style.display = 'none';
+        });
+
+        closeSuccessModal.addEventListener('click', function() {
+            successModal.style.display = 'none';
+        });
+
+        closeSuccessModalBtn.addEventListener('click', function() {
+            successModal.style.display = 'none';
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === termsModal) {
+                termsModal.style.display = 'none';
+            }
+            if (e.target === privacyModal) {
+                privacyModal.style.display = 'none';
+            }
+            if (e.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        });
+
+        // Real-time validation for fields
+        const fieldsToValidate = ['firstName', 'lastName', 'email', 'phone', 'username', 'password', 'confirmPassword'];
+        fieldsToValidate.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('input', function() {
+                    // Clear error on input
+                    const errorElement = document.getElementById(`${fieldId}-error`);
+                    if (errorElement) {
+                        errorElement.style.display = 'none';
+                        this.style.borderColor = '#e0e0e0';
+                    }
+
+                    // Special validation for email
+                    if (fieldId === 'email' && this.value.trim() !== '') {
+                        const emailValid = document.getElementById('email-valid');
+                        if (isValidEmail(this.value)) {
+                            emailValid.style.display = 'block';
+                        } else {
+                            emailValid.style.display = 'none';
+                        }
+                    }
+
+                    // Special validation for username
+                    if (fieldId === 'username' && this.value.trim() !== '') {
+                        const usernameValid = document.getElementById('username-valid');
+                        if (this.value.length >= 4) {
+                            usernameValid.style.display = 'block';
+                        } else {
+                            usernameValid.style.display = 'none';
+                        }
+                    }
+                });
+            }
+        });
+
+        // Real-time password confirmation validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const errorElement = document.getElementById('confirmPassword-error');
+
+            if (confirmPassword !== '' && password !== confirmPassword) {
+                errorElement.textContent = 'Passwords do not match';
+                errorElement.style.display = 'block';
+                this.style.borderColor = '#e53935';
+            } else {
+                errorElement.style.display = 'none';
+                this.style.borderColor = '#e0e0e0';
+            }
+        });
+
+        // Demo data pre-fill for testing (remove in production)
+        window.addEventListener('load', function() {
+            console.log('Registration page loaded. Form includes comprehensive validation.');
+            console.log('Try submitting with: First Name: John, Last Name: Doe, Email: john@example.com, Phone: 1234567890, Username: johndoe, Password: Demo1234!');
+        });
+        // In your JavaScript code
+closeSuccessModalBtn.addEventListener('click', function() {
+    successModal.style.display = 'none';
+    window.location.href = 'index.html';
+});
+
+// Also update the closeSuccessModal button if you want the same behavior
+closeSuccessModal.addEventListener('click', function() {
+    successModal.style.display = 'none';
+    window.location.href = 'index.html'; // Optional: navigate on X close too
+});
+    </script>
+</body>
+</html>

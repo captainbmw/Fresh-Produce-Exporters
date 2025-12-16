@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mk Global Farms | Secure Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                            url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .header {
+            background-color: #2d5016;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            color: #8bc34a;
+        }
+
+        .company-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 30px 20px;
+        }
+
+        .login-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .login-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .login-header {
+            background-color: #4a7c2a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .login-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .login-form {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d5016;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4a7c2a;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #4a7c2a;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 124, 42, 0.2);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+        }
+
+        .forgot-password {
+            color: #4a7c2a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            background-color: #4a7c2a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .login-btn:hover {
+            background-color: #3a641a;
+        }
+
+        .login-btn:active {
+            transform: translateY(2px);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            color: #777;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .divider span {
+            background-color: white;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background-color: white;
+            color: #555;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background-color: #f5f5f5;
+            transform: translateY(-3px);
+        }
+
+        .register-link {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .register-link a {
+            color: #4a7c2a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background-color: #2d5016;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-top: 10px;
+        }
+
+        .footer-links a {
+            color: #8bc34a;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e53935;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        @media (max-width: 576px) {
+            .login-container {
+                max-width: 95%;
+            }
+
+            .login-form {
+                padding: 25px 20px;
+            }
+
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .company-name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <i class="fas fa-leaf logo"></i>
+            <h1 class="company-name">MK GLOBAL FARMS</h1>
+        </div>
+        <p class="tagline">Sustainable Farming for a Better Tomorrow</p>
+    </header>
+
+    <main class="main-container">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Secure Login</h2>
+                <p>Access your farm management dashboard</p>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" class="form-control" placeholder="Enter your username or email" required>
+                    </div>
+                    <div class="error-message" id="username-error">Please enter a valid username or email</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="password-error">Password must be at least 8 characters</div>
+                </div>
+
+                <div class="remember-forgot">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                </button>
+
+                <div class="divider">
+                    <span>Or login with</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="social-btn" id="googleLogin">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button type="button" class="social-btn" id="microsoftLogin">
+                        <i class="fab fa-microsoft"></i>
+                    </button>
+                    <button type="button" class="social-btn" id="facebookLogin">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+
+                <div class="register-link">
+                    <p>Don't have an account? <a href="register.html">Contact Administrator</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Mk Global Farms. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const passwordToggle = document.getElementById('passwordToggle');
+        const usernameError = document.getElementById('username-error');
+        const passwordError = document.getElementById('password-error');
+        const googleLogin = document.getElementById('googleLogin');
+        const microsoftLogin = document.getElementById('microsoftLogin');
+        const facebookLogin = document.getElementById('facebookLogin');
+
+        // Toggle password visibility
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Toggle eye icon
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        });
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+
+            // Username validation
+            if (usernameInput.value.trim() === '') {
+                usernameError.textContent = 'Username or email is required';
+                usernameError.style.display = 'block';
+                usernameInput.style.borderColor = '#e53935';
+                isValid = false;
+            } else if (!isValidEmail(usernameInput.value) && usernameInput.value.length < 3) {
+                usernameError.textContent = 'Please enter a valid email or username (at least 3 characters)';
+                usernameError.style.display = 'block';
+                usernameInput.style.borderColor = '#e53935';
+                isValid = false;
+            } else {
+                usernameError.style.display = 'none';
+                usernameInput.style.borderColor = '#e0e0e0';
+            }
+
+            // Password validation
+            if (passwordInput.value === '') {
+                passwordError.textContent = 'Password is required';
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = '#e53935';
+                isValid = false;
+            } else if (passwordInput.value.length < 8) {
+                passwordError.textContent = 'Password must be at least 8 characters';
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = '#e53935';
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+                passwordInput.style.borderColor = '#e0e0e0';
+            }
+
+            return isValid;
+        }
+
+        // Simple email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (validateForm()) {
+                // Show loading state
+                const loginBtn = this.querySelector('.login-btn');
+                const originalText = loginBtn.innerHTML;
+                loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+                loginBtn.disabled = true;
+
+                // Simulate API call
+                setTimeout(() => {
+                    // In a real application, you would send the data to a server
+                    const username = usernameInput.value;
+                    const password = passwordInput.value;
+
+                    // Demo credentials
+                    if ((username === 'admin@mkglobalfarms.com' || username === 'admin') && password === 'demo1234') {
+                        alert('Login successful! Welcome to Mk Global Farms Dashboard.');
+                        // In a real app, you would redirect to the dashboard
+                        // window.location.href = '/dashboard.html';
+                    } else {
+                        alert('Invalid credentials. Please try again.\n\nDemo credentials:\nUsername: admin@mkglobalfarms.com\nPassword: demo1234');
+                    }
+
+                    // Reset button
+                    loginBtn.innerHTML = originalText;
+                    loginBtn.disabled = false;
+                }, 1500);
+            }
+        });
+
+        // Social login buttons
+        googleLogin.addEventListener('click', function() {
+            alert('Google login would be implemented here.');
+        });
+
+        microsoftLogin.addEventListener('click', function() {
+            alert('Microsoft login would be implemented here.');
+        });
+
+        facebookLogin.addEventListener('click', function() {
+            alert('Facebook login would be implemented here.');
+        });
+
+        // Forgot password link
+        document.querySelector('.forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = prompt('Please enter your email address to reset your password:');
+            if (email && isValidEmail(email)) {
+                alert(`Password reset instructions have been sent to ${email}.`);
+            } else if (email) {
+                alert('Please enter a valid email address.');
+            }
+        });
+
+        // Real-time validation
+        usernameInput.addEventListener('input', function() {
+            if (this.value.trim() !== '') {
+                usernameError.style.display = 'none';
+                this.style.borderColor = '#e0e0e0';
+            }
+        });
+
+        passwordInput.addEventListener('input', function() {
+            if (this.value.length >= 8) {
+                passwordError.style.display = 'none';
+                this.style.borderColor = '#e0e0e0';
+            }
+        });
+
+        // Demo credentials hint
+        window.addEventListener('load', function() {
+            console.log('Demo credentials:\nUsername: admin@mkglobalfarms.com\nPassword: demo1234');
+        });
+    </script>
+</body>
+</html>
